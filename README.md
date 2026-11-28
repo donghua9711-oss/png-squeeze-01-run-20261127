@@ -20,7 +20,9 @@ pixel, including the colour of fully transparent pixels, decodes back exactly.
    grey, grey+alpha, RGB, RGBA, and tRNS-keyed forms — and screen each form
    against seven filter strategies (fixed filters, minimum-sum, fewest-pairs,
    and brute-force per-row trials weighed by deflating each row after the
-   stream written so far), keeping the smallest stream at zlib level 6.
+   stream written so far), plus a banded mix that keeps, per 90-row band, the
+   rows of whichever of the form's four best strategies deflates smallest
+   there; the smallest stream at zlib level 6 wins.
 4. **Re-deflate the winner** with the entry's own deflater and keep the
    smaller of that and zlib level 9.
 
@@ -31,7 +33,7 @@ by boundary package-merge, and two shortest-path parse rounds priced in bits,
 emitted as dynamic-Huffman blocks. Everything is budgeted by work, never by
 the clock, so repeated runs are byte-for-byte identical.
 
-On the kit's practice set the entry scores **730,624** (house baseline:
+On the kit's practice set the entry scores **735,601** (house baseline:
 420,399), answers all 8 instances, and runs in about half the 60-second wall.
 
 ## Layout
